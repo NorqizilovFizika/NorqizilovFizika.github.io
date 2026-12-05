@@ -1430,6 +1430,13 @@ III. Ular hosilaviy kattaliklardir. <small class="cmeta">Bilish · 1.5 ball</sma
 <div class="gstat"><span>Vaqt: <b id="qTime">60</b></span><span>Ball: <b id="qScore">0</b></span><span>Rekord: <b id="qBest">0</b></span></div>
 <div class="qbox" id="qBox"><button class="cta" id="qStart" type="button">Boshlash</button></div><p class="gres" id="qRes" role="status"></p></section></div>
 <div hidden="" id="v-oyin-jamoa"><section><style>#v-oyin-jamoa .jmrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#v-oyin-jamoa .jmsc{flex:1 1 90px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}#v-oyin-jamoa .jmsc.on{border-color:var(--accent)}#v-oyin-jamoa .jmsc b{display:block;font-size:1.4rem}#v-oyin-jamoa .jmg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0}#v-oyin-jamoa .jmg b{font-size:.72rem;text-align:center;color:var(--muted)}#v-oyin-jamoa .jmg button{padding:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:800;cursor:pointer}#v-oyin-jamoa .jmg button:disabled{background:var(--grid);color:var(--muted);cursor:default}#v-oyin-jamoa .jmbar{height:8px;background:var(--grid);border-radius:6px;overflow:hidden;margin:8px 0}#v-oyin-jamoa .jmbar i{display:block;height:100%;background:var(--path);width:100%}#v-oyin-jamoa .jmo{display:block;width:100%;text-align:left;margin:0 0 8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;cursor:pointer}#v-oyin-jamoa .jmo.ok{border-color:#16a34a;background:rgba(22,163,74,.18)}#v-oyin-jamoa .jmo.no{border-color:#dc2626;background:rgba(220,38,38,.15)}
+/* Milliy sertifikat natijasi: faqat ixcham natija oynasi ko‘rinsin */
+.ms-result-overlay{position:fixed!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(560px,calc(100vw - 24px))!important;max-width:560px!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;z-index:10050!important;margin:0!important;padding:18px!important;box-shadow:0 0 0 100vmax rgba(0,0,0,.78),0 18px 55px rgba(0,0,0,.4)!important;border:1px solid var(--line)!important;}
+.ms-result-overlay #msRev,.ms-result-overlay [id$="Rev"]{margin-top:12px}
+.ms-result-overlay .bds{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.ms-result-overlay .det{margin-top:12px}
+@media(max-width:520px){.ms-result-overlay{padding:14px!important;width:calc(100vw - 18px)!important;max-height:calc(100dvh - 18px)!important}}
+#xpOwn,.xp-note{display:none!important}
 /* XP va umumiy reyting */
 .xp-page{max-width:980px;margin:0 auto;padding:28px 18px 54px}.xp-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.xp-kicker{font-size:12px;letter-spacing:1.5px;font-weight:800;color:var(--acc,#e0a52b);margin:0 0 8px}.xp-head h1{font-size:clamp(30px,5vw,44px);margin:0}.xp-sub{color:var(--muted,#94a3b8);margin:8px 0 0}.xp-own{display:flex;align-items:center;gap:14px;margin:24px 0;padding:17px;border:1px solid var(--line,#334155);border-radius:18px;background:var(--card,#111827)}.xp-own-icon{font-size:28px}.xp-own>div:nth-child(2){flex:1;min-width:0}.xp-own p{margin:4px 0 0;color:var(--muted,#94a3b8);font-size:14px}.xp-board{border:1px solid var(--line,#334155);border-radius:18px;overflow:hidden;background:var(--card,#111827)}.xp-board-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px;border-bottom:1px solid var(--line,#334155)}.xp-board-title h2{font-size:18px;margin:0}.xp-board-title span{font-size:12px;color:var(--muted,#94a3b8)}.xp-status{padding:18px;color:var(--muted,#94a3b8);font-size:14px}.xp-rows:empty{display:none}.xp-row{display:grid;grid-template-columns:38px 38px minmax(0,1fr) auto;align-items:center;gap:11px;padding:12px 17px;border-bottom:1px solid var(--line,#334155)}.xp-row:last-child{border-bottom:0}.xp-rank{font-weight:900;color:var(--muted,#94a3b8);text-align:center}.xp-avatar{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#334155}.xp-avatar-fallback{display:grid;place-items:center;font-weight:800}.xp-person{min-width:0}.xp-person b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.xp-person small{color:var(--muted,#94a3b8)}.xp-points{font-weight:900;color:var(--acc,#e0a52b);white-space:nowrap}.xp-note{font-size:12px;color:var(--muted,#94a3b8);margin:14px 2px}.xp-empty{padding:18px;color:var(--muted,#94a3b8)}@media(max-width:520px){.xp-own{align-items:flex-start;flex-wrap:wrap}.xp-own .cta{margin-left:42px}.xp-row{grid-template-columns:26px 34px minmax(0,1fr) auto;padding:11px 10px;gap:8px}.xp-avatar{width:32px;height:32px}.xp-points{font-size:13px}}
 
@@ -1751,26 +1758,38 @@ document.querySelectorAll('[id^="v-chsb-bsb-"]').forEach(function(root){
     }catch(e){console.warn('XP Firebase:',e);status('Reyting serveriga ulanib bo‘lmadi. Firebase sozlamalarini tekshiring.');}
   }
   function renderOwn(){var t=document.getElementById('xpOwnText'),b=document.getElementById('xpLogin');if(!t)return;if(xpUser){t.textContent='Kirilgan hisob: '+nameOf(xpUser)+'. To‘plangan XP reytingga yoziladi.';if(b)b.hidden=true}else{t.textContent='XP yig‘ish va natijangizni saqlash uchun Google orqali kiring.';if(b)b.hidden=false}}
-  async function award(correct,source,attemptId){
+  // To‘g‘ri javoblarni navbatga yig‘ib, Firestore'ga bir martada yozamiz.
+  // Bu har bir savolda alohida tarmoq tranzaksiyasi ishlashining oldini oladi.
+  var awardQueue=[],awardTimer=null,awardBusy=false;
+  function award(correct,source,attemptId){
     correct=Math.max(0,Math.floor(Number(correct)||0));if(!correct)return;
     var item={id:String(attemptId||('try_'+Date.now()+'_'+Math.random().toString(36).slice(2))),correct:correct,source:String(source||'Test')};
     if(!xpUser||!xpDb){var a=pending();if(!a.some(function(x){return x.id===item.id})){a.push(item);savePending(a)}return}
-    await writeAward(item);
+    if(!awardQueue.some(function(x){return x.id===item.id}))awardQueue.push(item);
+    if(awardTimer)clearTimeout(awardTimer);
+    awardTimer=setTimeout(flushAwardQueue,1000);
   }
-  async function writeAward(item){
-    if(!xpUser||!xpDb)return;
-    var fs=xpFs,uid=xpUser.uid,awardId=encodeURIComponent(item.id).replace(/%/g,'_').slice(0,140),userRef=fs.doc(xpDb,'leaderboard',uid),awardRef=fs.doc(xpDb,'leaderboard',uid,'awards',awardId),points=item.correct*10;
+  async function flushAwardQueue(){
+    if(awardBusy||!awardQueue.length||!xpUser||!xpDb)return;
+    awardBusy=true;if(awardTimer){clearTimeout(awardTimer);awardTimer=null}
+    var batch=awardQueue.splice(0,100),fs=xpFs,uid=xpUser.uid,userRef=fs.doc(xpDb,'leaderboard',uid);
     try{
       await fs.runTransaction(xpDb,async function(tx){
-        var a=await tx.get(awardRef);if(a.exists())return;
-        var u=await tx.get(userRef),old=u.exists()?u.data():{};
-        tx.set(awardRef,{correct:item.correct,xp:points,source:item.source,createdAt:fs.serverTimestamp()});
-        tx.set(userRef,{name:nameOf(xpUser),photo:xpUser.photoURL||'',xp:(Number(old.xp)||0)+points,correct:(Number(old.correct)||0)+item.correct,tests:(Number(old.tests)||0)+1,updatedAt:fs.serverTimestamp()},{merge:true});
+        var refs=batch.map(function(item){var id=encodeURIComponent(item.id).replace(/%/g,'_').slice(0,140);return {item:item,ref:fs.doc(xpDb,'leaderboard',uid,'awards',id)}});
+        var checks=[];
+        for(var i=0;i<refs.length;i++)checks.push(await tx.get(refs[i].ref));
+        var u=await tx.get(userRef),old=u.exists()?u.data():{},addXP=0,addCorrect=0,addTests=0;
+        refs.forEach(function(x,i){if(checks[i].exists())return;var pts=x.item.correct*10;addXP+=pts;addCorrect+=x.item.correct;addTests++;
+          tx.set(x.ref,{correct:x.item.correct,xp:pts,source:x.item.source,createdAt:fs.serverTimestamp()});
+        });
+        if(addTests)tx.set(userRef,{name:nameOf(xpUser),photo:xpUser.photoURL||'',xp:(Number(old.xp)||0)+addXP,correct:(Number(old.correct)||0)+addCorrect,tests:(Number(old.tests)||0)+addTests,updatedAt:fs.serverTimestamp()},{merge:true});
       });
-      renderOwn();return true;
-    }catch(e){console.warn('XP saqlanmadi:',e);status('XP saqlanmadi. Birozdan keyin qayta urinib ko‘ring.');return false}
+      renderOwn();
+    }catch(e){console.warn('XP saqlanmadi:',e);savePending(pending().concat(batch));status('XP vaqtincha saqlanmadi. Internet tiklanganda qayta yuboriladi.');}
+    awardBusy=false;
+    if(awardQueue.length)awardTimer=setTimeout(flushAwardQueue,300);
   }
-  async function flushPending(){var a=pending(),left=[];if(!a.length)return;for(var i=0;i<a.length;i++){if(!await writeAward(a[i]))left.push(a[i])}savePending(left)}
+  async function flushPending(){var a=pending();if(!a.length)return;savePending([]);awardQueue=awardQueue.concat(a.filter(function(x){return !awardQueue.some(function(y){return y.id===x.id})}));await flushAwardQueue()}
   async function loadBoard(){
     var rows=document.getElementById('xpRows');if(!rows)return;
     if(!xpReady){status('Reyting serveriga ulanmoqda…');return}
@@ -1780,10 +1799,10 @@ document.querySelectorAll('[id^="v-chsb-bsb-"]').forEach(function(root){
       var fs=xpFs,q=fs.query(fs.collection(xpDb,'leaderboard'),fs.orderBy('xp','desc'),fs.limit(100));
       xpUnsub=fs.onSnapshot(q,function(snap){
         var html='',rank=0;
-        snap.forEach(function(d){var x=d.data()||{};rank++;var pic=x.photo?'<img class="xp-avatar" src="'+esc(x.photo)+'" alt="">':'<div class="xp-avatar xp-avatar-fallback">'+esc((x.name||'F').slice(0,1).toUpperCase())+'</div>';
+        snap.forEach(function(d){var x=d.data()||{};if((Number(x.xp)||0)<=0)return;rank++;var pic=x.photo?'<img class="xp-avatar" src="'+esc(x.photo)+'" alt="">':'<div class="xp-avatar xp-avatar-fallback">'+esc((x.name||'F').slice(0,1).toUpperCase())+'</div>';
           html+='<div class="xp-row"><div class="xp-rank">'+rank+'</div>'+pic+'<div class="xp-person"><b>'+esc(x.name||'Foydalanuvchi')+'</b><small>'+(Number(x.correct)||0)+' ta to‘g‘ri javob</small></div><div class="xp-points">'+(Number(x.xp)||0).toLocaleString('uz-UZ')+' XP</div></div>';
         });
-        rows.innerHTML=html;if(!rank)status('Hozircha reyting bo‘sh. Birinchi bo‘lib test ishlang!');else status('Jami '+rank+' ta foydalanuvchi. Reyting avtomatik yangilanadi.');
+        rows.innerHTML=html;if(!rank)status('Hozircha XP to‘plagan foydalanuvchi yo‘q.');else status('XP to‘plagan '+rank+' ta foydalanuvchi. Reyting avtomatik yangilanadi.');
         if(xpUser){var mine=snap.docs.find(function(d){return d.id===xpUser.uid});var own=document.getElementById('xpOwnText');if(mine&&own){var m=mine.data();own.textContent=nameOf(xpUser)+' · '+(m.xp||0)+' XP · '+(m.correct||0)+' ta to‘g‘ri javob.'}}
       },function(e){console.warn('Reyting yuklanmadi:',e);xpUnsub=null;status('Reytingni yuklab bo‘lmadi. Firestore xavfsizlik qoidalarini sozlang.')});
     }catch(e){console.warn('Reyting yuklanmadi:',e);status('Reytingni yuklab bo‘lmadi. Firestore xavfsizlik qoidalarini sozlang.')}
@@ -1833,6 +1852,8 @@ document.querySelectorAll('[id^="v-chsb-bsb-"]').forEach(function(root){
     }
     function show(which){
       intro.hidden=which!=='intro'; run.hidden=which!=='run'; done.hidden=which!=='done';
+      done.classList.toggle('ms-result-overlay',which==='done');
+      document.body.style.overflow=which==='done'?'hidden':'';
     }
     function start(){
       ans={}; endAt=Date.now()+DUR*1000;
