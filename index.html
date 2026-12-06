@@ -279,7 +279,18 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700}
 .gpills{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0 0}.gp{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 9px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}.gp.on{background:var(--accent);border-color:var(--accent);color:#fff}
 
 #c91_6 .diagram-options .diagram svg{display:block;width:100%;height:auto;max-height:108px;}
-#c91_6 .diagram-options .opt{min-width:0;}</style>
+#c91_6 .diagram-options .opt{min-width:0;}
+/* CHSB/BSB: tekshirishdan keyin faqat natija oynasi ko‘rinadi */
+.rmod{position:fixed;inset:0;z-index:10060;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(2,6,23,.82);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.rmod.open{display:flex}
+.rbox{position:relative;width:min(560px,100%);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;background:#1d293d;color:#f4f7ff;border:1px solid #33445f;border-radius:18px;padding:18px;box-shadow:0 20px 65px rgba(0,0,0,.55)}
+.rbox h3{font-size:18px;margin:0 34px 14px 0;color:#fff}
+.rbox .rx{position:absolute;right:12px;top:10px;border:0;background:transparent;color:#eaf0ff;font-size:23px;padding:4px 8px;cursor:pointer}
+.rsc{display:flex;align-items:center;gap:18px;background:#063451;border-radius:12px;padding:12px;margin-bottom:12px}
+.ring{width:112px;min-width:112px;height:112px}.rg0{fill:none;stroke:#40516b;stroke-width:7}.rg1{fill:none;stroke:#42b9f2;stroke-width:7;stroke-linecap:round}.rp{font-size:17px;font-weight:800;fill:white}.rs2{font-size:7px;fill:#cbd5e1}
+.rst{display:grid;gap:7px;font-size:12px}.acc{color:#73b8ff}.lg{display:flex;flex-wrap:wrap;gap:10px 16px;font-size:11px;margin:12px 0}.lg span{display:flex;align-items:center;gap:5px}.bd{width:28px;height:28px;border-radius:8px;border:1px solid #4c6582;background:#26364f;color:#fff;font-weight:700;cursor:pointer}.bd.ok{background:#075b40;border-color:#20a875}.bd.bad{background:#7f252e;border-color:#e05260}.bd.na{background:#69531d;border-color:#d5a63d}.bd.sel{outline:2px solid #fff;outline-offset:2px}.gt{font-size:12px;color:#aebbd0;margin:12px 0 5px}.bds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.src{font-size:11px;color:#c2cde0;margin:8px 0}.det{background:#111d32;border:1px solid #3b506f;border-radius:12px;padding:12px;margin-top:12px;font-size:13px;line-height:1.55}.det .dq{margin:9px 0}.det .dk{color:#7be0b4;margin-top:8px}.det .dc{color:#ff9a9a;margin-top:8px}.det .dp{margin-top:8px;color:#d5deee}.r-restart{display:block;width:100%;margin-top:16px;padding:13px 16px;border:0;border-radius:11px;background:#79a9ff;color:#08152d;font:inherit;font-weight:800;cursor:pointer}
+@media(max-width:520px){.rbox{padding:15px;border-radius:15px}.rsc{gap:10px;padding:9px}.ring{width:96px;min-width:96px;height:96px}.rst{font-size:11px}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -288,7 +299,7 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700}
 <div class="logo">Norqizilov<b>Fizika</b><small>Ruzimboy Norqizilov</small></div>
 <div class="hdr-auth"><button class="cta g-login" type="button">Ro‘yxatdan o‘tish</button><div class="g-user mini" hidden=""><img alt="" class="g-ava" hidden="" referrerpolicy="no-referrer"/><div class="g-who"><b class="g-name"></b><small class="g-mail"></small></div><button class="g-out" type="button">Chiqish</button></div></div>
 <nav aria-label="Asosiy menyu" id="menu"><button aria-label="Menyuni yopish" class="mclose" id="mclose" type="button">✕</button><a data-v="bosh" href="#bosh">Bosh sahifa</a><a aria-controls="subs" aria-expanded="false" data-v="umumiy-fizika" href="#umumiy-fizika" id="grp">Umumiy fizika<span class="chev">▾</span></a><div hidden="" id="subs"><a class="sub" data-v="mexanika" href="#mexanika">Mexanika</a><a class="sub" data-v="molekulyar-fizika" href="#molekulyar-fizika">Molekulyar fizika</a><a class="sub" data-v="elektr" href="#elektr">Elektr</a><a class="sub" data-v="optika" href="#optika">Optika</a><a class="sub" data-v="atom-yadro-fizikasi" href="#atom-yadro-fizikasi">Atom va yadro fizikasi</a></div><a data-v="milliy-sertifikat" href="#milliy-sertifikat">Milliy sertifikat</a><a data-v="chsb-bsb" href="#chsb-bsb">CHSB | BSB</a><a data-v="oyin-fizika" href="#oyin-fizika">O‘yinli fizika</a>
-<a data-v="statistika" href="#statistika">🏆 Statistika</a><div class="gnav"><button class="cta g-login" type="button">Ro‘yxatdan o‘tish</button><div class="g-user" hidden=""><img alt="" class="g-ava" hidden="" referrerpolicy="no-referrer"/><div class="g-who"><b class="g-name"></b><small class="g-mail"></small></div><button class="g-out" type="button">Chiqish</button></div></div></nav>
+<a data-v="statistika" href="#statistika" hidden>🏆 Statistika</a><div class="gnav"><button class="cta g-login" type="button">Ro‘yxatdan o‘tish</button><div class="g-user" hidden=""><img alt="" class="g-ava" hidden="" referrerpolicy="no-referrer"/><div class="g-who"><b class="g-name"></b><small class="g-mail"></small></div><button class="g-out" type="button">Chiqish</button></div></div></nav>
 <div class="scrim" id="scrim"></div>
 </header>
 <main>
@@ -1559,9 +1570,16 @@ document.body.appendChild(mod);
 var box=mod.querySelector('.rbox'),body=mod.querySelector('#rmodB'),title=mod.querySelector('#rmodT'),xb=mod.querySelector('.rx'),lastFocus=null,cur=[],curRoot=null;
 function close(){if(!mod.classList.contains('open'))return;mod.classList.remove('open');document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus()}
 function open(){lastFocus=document.activeElement;mod.classList.add('open');document.body.style.overflow='hidden';box.scrollTop=0;xb.focus()}
-xb.addEventListener('click',close);
-mod.addEventListener('click',function(e){if(e.target===mod)close()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+// Natija oynasidagi X testni yopib, aynan shu sinfning variantlar ro‘yxatiga qaytaradi.
+function backToVariants(){
+  var r=curRoot,back=r&&r.querySelector('.back a[href^="#"]');
+  close();
+  var target=back?back.getAttribute('href'):'#chsb-bsb';
+  if(target&&location.hash!==target)location.hash=target;
+}
+xb.addEventListener('click',backToVariants);
+mod.addEventListener('click',function(e){if(e.target===mod)backToVariants()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mod.classList.contains('open'))backToVariants()});
 window.addEventListener('hashchange',close);
 
 function collect(root){
@@ -1612,6 +1630,8 @@ function show(i,btn){
   det.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 body.addEventListener('click',function(e){
+  var restart=e.target.closest&&e.target.closest('#rRestart');
+  if(restart){var r=curRoot;close();if(r){var reset=r.querySelector('.crst');if(reset)reset.click();}return;}
   var b=e.target.closest&&e.target.closest('.bds .bd');if(!b)return;show(+b.getAttribute('data-i'),b);
 });
 function render(root,res){
@@ -1640,6 +1660,7 @@ function render(root,res){
   });
   h+='<div class="det" id="rdet" hidden></div>';
   if(nw)h+='<div class="rv na">Yozma va chizma savollar ('+nw+' ta) ballga hisoblanmagan — javobni o‘zingiz solishtiring.</div>';
+  h+='<button type="button" class="r-restart" id="rRestart">Qayta boshlash</button>';
   body.innerHTML=h;
 }
 function present(root){
@@ -1658,7 +1679,7 @@ document.querySelectorAll('[id^="v-chsb-bsb-"]').forEach(function(root){
   var chk=root.querySelector('.cchk'),rst=root.querySelector('.crst'),bt=root.querySelector('.cbtns');
   if(!chk||!rst||!bt)return;
   var rb=document.createElement('button');
-  rb.type='button';rb.className='cta ghost rbtn';rb.hidden=true;rb.textContent='Natijalar oynasi';bt.appendChild(rb);
+  rb.type='button';rb.className='cta ghost rbtn';rb.hidden=true;rb.textContent='Natijalar oynasi';rb.style.display='none';bt.appendChild(rb);
   chk.addEventListener('click',function(){if(present(root))rb.hidden=false});
   rb.addEventListener('click',function(){present(root)});
   rst.addEventListener('click',function(){root._res=null;rb.hidden=true;if(curRoot===root)close()});
@@ -2216,6 +2237,9 @@ async function load(){
 }
 function render(u){
   const on=!!u;
+  const statLink=document.querySelector('nav a[data-v="statistika"]');
+  if(statLink)statLink.hidden=!on;
+  if(!on&&location.hash==='#statistika')location.hash='bosh';
   $$('.g-login').forEach(e=>e.hidden=on);
   $$('.g-user').forEach(e=>{e.hidden=!on;if(!on)return;
     e.querySelector('.g-name').textContent=u.displayName||'Foydalanuvchi';
