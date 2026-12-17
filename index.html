@@ -2416,5 +2416,93 @@ setup();
   });
 })();
 </script>
+
+<style>
+#nfFeedbackFab{position:fixed;right:18px;bottom:18px;z-index:80;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);padding:13px 18px;font:700 14px Manrope,system-ui;box-shadow:0 5px 22px #0003;cursor:pointer}
+#nfFeedbackShade{display:none;position:fixed;inset:0;z-index:100;background:#06102bb8;align-items:center;justify-content:center;padding:16px}
+#nfFeedbackShade.open{display:flex}
+#nfFeedbackBox{width:min(560px,100%);max-height:88vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 60px #0005}
+#nfFeedbackBox h2{margin:0 0 8px;font-size:1.25rem}
+#nfFeedbackBox p{color:var(--muted);margin:0 0 14px;font-size:.9rem}
+#nfFeedbackBox label{display:block;font-weight:700;margin:12px 0 5px}
+#nfFeedbackBox input,#nfFeedbackBox textarea,#nfFeedbackBox select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:inherit}
+#nfFeedbackBox textarea{min-height:110px;resize:vertical}
+.nfFbActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.nfFbActions button,.nfFbItem button{border:0;border-radius:9px;padding:10px 14px;font:700 14px Manrope,system-ui;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.nfFbActions .secondary{background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+#nfFbAdmin{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:16px}
+.nfFbItem{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--paper)}
+.nfFbItem small{color:var(--muted)}.nfFbItem .body{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+.nfFbItem textarea{min-height:65px;margin:8px 0}
+#nfFbStatus{margin-top:10px;font-size:.9rem;color:var(--muted)}
+</style>
+<button id="nfFeedbackFab" type="button">💬 Fikr va takliflar</button>
+<div id="nfFeedbackShade" role="dialog" aria-modal="true" aria-labelledby="nfFbTitle">
+ <div id="nfFeedbackBox">
+  <h2 id="nfFbTitle">💬 Fikr va takliflar</h2>
+  <p>Sayt bo‘yicha taklif, xato yoki savolingizni yuboring. Xabarni faqat administrator ko‘radi.</p>
+  <form id="nfFbForm">
+   <label for="nfFbType">Xabar turi</label>
+   <select id="nfFbType"><option value="Taklif">Taklif</option><option value="Xato haqida">Xato haqida</option><option value="Savol">Savol</option><option value="Boshqa">Boshqa</option></select>
+   <label for="nfFbText">Xabaringiz</label>
+   <textarea id="nfFbText" maxlength="3000" required placeholder="Fikringizni shu yerga yozing..."></textarea>
+   <div class="nfFbActions"><button type="submit" id="nfFbSend">Yuborish</button><button type="button" class="secondary" id="nfFbClose">Yopish</button></div>
+  </form>
+  <div id="nfFbStatus" role="status"></div>
+  <section id="nfFbAdmin"><h2>Administrator: kelgan xabarlar</h2><p>Bu bo‘lim faqat administrator akkauntida ko‘rinadi.</p><div id="nfFbList">Yuklanmoqda…</div></section>
+ </div>
+</div>
+<script type="module">
+(()=>{
+ const ADMIN='norqizilovruzimboy0899@gmail.com';
+ const CFG={apiKey:'AIzaSyD0W9li_Mvpt4neUQOGUyGNk7t7Q_p6tEo',authDomain:'norqizilovfizika.firebaseapp.com',projectId:'norqizilovfizika',storageBucket:'norqizilovfizika.firebasestorage.app',messagingSenderId:'796357056819',appId:'1:796357056819:web:22e8cc4e1b30a09c4d0646'};
+ const base='https://www.gstatic.com/firebasejs/10.14.1/';
+ const $=id=>document.getElementById(id);let auth=null,db=null,fs=null,user=null,unsub=null;
+ const shade=$('nfFeedbackShade'),status=$('nfFbStatus');
+ function say(t,bad=false){status.textContent=t;status.style.color=bad?'#d33':'var(--muted)'}
+ function close(){shade.classList.remove('open')}
+ $('nfFeedbackFab').addEventListener('click',()=>{shade.classList.add('open');say('');});
+ $('nfFbClose').addEventListener('click',close);
+ shade.addEventListener('click',e=>{if(e.target===shade)close()});
+ function date(v){try{return new Date(v).toLocaleString('uz-UZ')}catch(_){return ''}}
+ function adminList(){
+  if(unsub)unsub();const {collection,query,orderBy,onSnapshot}=fs;
+  unsub=onSnapshot(query(collection(db,'feedback'),orderBy('createdAt','desc')),(snap)=>{
+   const root=$('nfFbList');root.replaceChildren();
+   if(snap.empty){root.textContent='Hozircha xabar yo‘q.';return}
+   snap.forEach(d=>{const x=d.data(),card=document.createElement('article');card.className='nfFbItem';
+    const meta=document.createElement('small');meta.textContent=(x.type||'Xabar')+' · '+(x.name||'Ismi ko‘rsatilmagan')+' · '+(x.email||'Email yo‘q')+' · '+date(x.createdAt);
+    const body=document.createElement('div');body.className='body';body.textContent=x.message||'';
+    const state=document.createElement('small');state.textContent='Holati: '+(x.status||'Yangi');
+    const reply=document.createElement('textarea');reply.maxLength=2000;reply.placeholder='Javob yozish…';reply.value=x.reply||'';
+    const actions=document.createElement('div');actions.className='nfFbActions';
+    const save=document.createElement('button');save.type='button';save.textContent='Javobni saqlash';save.addEventListener('click',async()=>{try{await fs.updateDoc(fs.doc(db,'feedback',d.id),{reply:reply.value.trim(),status:reply.value.trim()?'Javob berildi':'Ko‘rib chiqildi',repliedAt:Date.now(),repliedBy:user.email});}catch(e){alert('Saqlanmadi. Firestore qoidalarini tekshiring.')}});
+    const seen=document.createElement('button');seen.type='button';seen.textContent='Ko‘rib chiqildi';seen.addEventListener('click',async()=>{try{await fs.updateDoc(fs.doc(db,'feedback',d.id),{status:'Ko‘rib chiqildi'});}catch(e){alert('Holatni yangilab bo‘lmadi.')}});
+    actions.append(save,seen);card.append(meta,body,state,reply,actions);root.append(card);
+   });
+  },e=>{$('nfFbList').textContent='Xabarlarni yuklab bo‘lmadi. Firestore xavfsizlik qoidalarini tekshiring.';console.warn(e)});
+ }
+ async function start(){
+  try{
+   const [a,au,f]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);fs=f;
+   const app=a.getApps().length?a.getApp():a.initializeApp(CFG);auth=au.getAuth(app);db=f.getFirestore(app);
+   au.onAuthStateChanged(auth,u=>{user=u||null;const isAdmin=!!(u&&u.email&&u.email.toLowerCase()===ADMIN);
+    $('nfFbAdmin').style.display=isAdmin?'block':'none';
+    if(isAdmin)adminList();else if(unsub){unsub();unsub=null}
+   });
+  }catch(e){console.warn('Feedback Firebase xatosi',e);say('Xizmat hozircha ulanmagan.');}
+ }
+ $('nfFbForm').addEventListener('submit',async e=>{
+  e.preventDefault();const message=$('nfFbText').value.trim();if(!message)return;
+  if(!user){say('Xabar yuborish uchun avval Google orqali saytga kiring.',true);return}
+  const send=$('nfFbSend');send.disabled=true;send.textContent='Yuborilmoqda…';
+  try{await fs.addDoc(fs.collection(db,'feedback'),{type:$('nfFbType').value,message,name:user.displayName||'Foydalanuvchi',email:user.email||'',uid:user.uid,createdAt:Date.now(),status:'Yangi',reply:''});$('nfFbText').value='';say('Xabaringiz administratorga yuborildi. Rahmat!');}
+  catch(err){console.warn(err);say('Yuborilmadi. Firebase Firestore qoidalarini sozlash kerak.',true)}
+  finally{send.disabled=false;send.textContent='Yuborish'}
+ });
+ start();
+})();
+</script>
+
 </body>
 </html>
