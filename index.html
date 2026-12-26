@@ -318,7 +318,7 @@ button.cta{border:0;cursor:pointer;font:inherit;font-weight:700}
 <div class="logo">Norqizilov<b>Fizika</b><small>Ruzimboy Norqizilov</small></div>
 <div class="hdr-auth"><button class="cta g-login" type="button">Ro‘yxatdan o‘tish</button><div class="g-user mini" hidden=""><img alt="" class="g-ava" hidden="" referrerpolicy="no-referrer"/><div class="g-who"><b class="g-name"></b><small class="g-mail"></small></div><button class="g-out" type="button">Chiqish</button></div></div>
 <nav aria-label="Asosiy menyu" id="menu"><button aria-label="Menyuni yopish" class="mclose" id="mclose" type="button">✕</button><a data-v="bosh" href="#bosh">Bosh sahifa</a><a aria-controls="subs" aria-expanded="false" data-v="umumiy-fizika" href="#umumiy-fizika" id="grp">Umumiy fizika<span class="chev">▾</span></a><div hidden="" id="subs"><a class="sub" data-v="mexanika" href="#mexanika">Mexanika</a><a class="sub" data-v="molekulyar-fizika" href="#molekulyar-fizika">Molekulyar fizika</a><a class="sub" data-v="elektr" href="#elektr">Elektr</a><a class="sub" data-v="optika" href="#optika">Optika</a><a class="sub" data-v="atom-yadro-fizikasi" href="#atom-yadro-fizikasi">Atom va yadro fizikasi</a></div><a data-v="milliy-sertifikat" href="#milliy-sertifikat">Milliy sertifikat</a><a data-v="chsb-bsb" href="#chsb-bsb">CHSB | BSB</a><a data-v="oyin-fizika" href="#oyin-fizika">O‘yinli fizika</a>
-<a data-v="statistika" href="#statistika" hidden>🏆 Statistika</a><div class="gnav"><button class="cta g-login" type="button">Ro‘yxatdan o‘tish</button><div class="g-user" hidden=""><img alt="" class="g-ava" hidden="" referrerpolicy="no-referrer"/><div class="g-who"><b class="g-name"></b><small class="g-mail"></small></div><button class="g-out" type="button">Chiqish</button></div></div><a data-v="profil" href="#profil">Profil</a></nav>
+<a data-v="statistika" href="#statistika" hidden>🏆 Statistika</a><div class="gnav"><button class="cta g-login" type="button">Ro‘yxatdan o‘tish</button><a class="g-user" data-v="profil" href="#profil" aria-label="Profil" hidden=""><img alt="" class="g-ava" hidden="" referrerpolicy="no-referrer"/><div class="g-who"><b class="g-name"></b><small class="g-mail"></small></div><span class="g-go" aria-hidden="true">›</span></a></div></nav>
 <div class="scrim" id="scrim"></div>
 </header>
 <main>
@@ -2566,6 +2566,9 @@ setup();
 })();
 </script>
 <style>
+#menu a.g-user[hidden]{display:none}
+#menu a.g-user{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+#menu a.g-user .g-who{flex:1;min-width:0}.g-go{font-size:1.8rem;line-height:1}
 .rg{position:fixed;inset:0;z-index:10080;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,23,.7);overflow:auto}
 .rg[hidden],.rg-box label[hidden]{display:none}
 .rg-box{width:min(400px,100%);max-height:100%;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px}
@@ -2631,6 +2634,7 @@ async function profile(){
 window.addEventListener('hashchange',()=>{if(location.hash==='#profil')profile()});
 function draw(){
  profile();
+ const nm=document.querySelector('#menu .g-name');if(user&&nm)nm.textContent=P.nick||P.fullName||user.displayName||'Profil';
  bar.hidden=!user;bar.replaceChildren();
  const add=(t,fn,on)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(on)b.className='on';b.onclick=fn;bar.append(b)};
  if(P.role){add('Hammasi',()=>filter(''),!mode);if(P.grade)add(P.grade+'-sinflar',()=>filter('g'),mode==='g');if(P.showSchool||P.role==='teacher')add('Maktabim',()=>filter('s'),mode==='s');if(P.grade)add('Mening testlarim',()=>{location.hash='chsb-bsb-'+P.grade})}
@@ -2657,9 +2661,10 @@ form.onsubmit=async e=>{
  try{
   await fs.setDoc(fs.doc(db,'users',user.uid),d,{merge:true});
   P=d;f.hidden=true;filter('');
-  const r=fs.doc(db,'leaderboard',user.uid);
-  if((await fs.getDoc(r)).exists())await fs.setDoc(r,{role:d.role,name:d.nick||'O‘qituvchi',photo:'',grade:d.grade,school:d.showSchool?d.school:''},{merge:true});
- }catch(x){console.warn(x);err.textContent='Saqlab bo‘lmadi. Internet va Firestore qoidalarini tekshiring.';f.hidden=false}
+  try{const r=fs.doc(db,'leaderboard',user.uid);
+  if((await fs.getDoc(r)).exists())await fs.setDoc(r,{role:d.role,name:d.nick||'O‘qituvchi',photo:'',grade:d.grade,school:d.showSchool?d.school:''},{merge:true});}catch(x){console.warn(x)}
+  profile();
+ }catch(x){console.warn(x);err.textContent='Saqlab bo‘lmadi. Xato kodi: '+(x.code||x.message||'noma’lum');f.hidden=false}
  btn.disabled=false;
 };
 au.onAuthStateChanged(auth,async u=>{
