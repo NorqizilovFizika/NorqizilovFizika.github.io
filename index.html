@@ -2823,8 +2823,11 @@ set(r.getAttribute('data-theme'))})();
   var old=get('chsb-natijalar-v1');
   for(var i=1;i<=N;i++){var r=old['v-kin-test-'+i];
     [r&&r.best,r&&r.last].forEach(function(x){if(x&&x.n)best[i]=Math.max(best[i]||0,x.c/x.n)})}
+  var D=29,o=old['v-din-test-'+D];
+  [o&&o.best,o&&o.last].forEach(function(x){if(x&&x.n)best[D]=Math.max(best[D]||0,x.c/x.n)});
   function open(n){for(var i=1;i<n;i++)if(!((best[i]||0)>=P))return false;return true}
   function paintD(){var lock=!((best[N]||0)>=P);document.querySelectorAll('a.row[href^="#din-test-"]').forEach(function(a){var no=a.querySelector('.no');if(!a.dataset.no)a.dataset.no=no.textContent;a.classList.toggle('kl',lock);no.textContent=lock?'🔒':a.dataset.no})}
+  function paintS(){var lock=!((best[D]||0)>=P);document.querySelectorAll('a.row[href^="#stat-test-"]').forEach(function(a){var no=a.querySelector('.no');if(!a.dataset.no)a.dataset.no=no.textContent;a.classList.toggle('kl',lock);no.textContent=lock?'🔒':a.dataset.no})}
   function toast(t){var d=document.getElementById('kl-toast')||document.body.appendChild(document.createElement('div'));
     d.id='kl-toast';d.textContent=t;d.hidden=false;clearTimeout(d.t);d.t=setTimeout(function(){d.hidden=true},3500)}
   function need(n){var i=1;while(i<n-1&&best[i]>=P)i++;return '🔒 Avval '+i+'-testdan kamida 80% to‘plang.'}
@@ -2840,18 +2843,25 @@ set(r.getAttribute('data-theme'))})();
     if(done)done(id,d);
     if(/^v-din-test-/.test(id)){var root=document.getElementById(id),e=root.querySelector('.kl-msg');
       if(!e){e=document.createElement('p');e.className='kl-msg';root.querySelector('.cres').after(e)}e.hidden=false;
-      e.textContent=d.c/d.n>=P?'🏆 Ajoyib! 80% sharti bajarildi.':'Kamida '+Math.ceil(d.n*P)+' ta to‘g‘ri javob kerak (sizda '+d.c+' ta). Qayta urinib ko‘ring.';return}
+      e.textContent=d.c/d.n>=P?'🏆 Ajoyib! 80% sharti bajarildi.':'Kamida '+Math.ceil(d.n*P)+' ta to‘g‘ri javob kerak (sizda '+d.c+' ta). Qayta urinib ko‘ring.';
+      if(id==='v-din-test-'+D){best[D]=Math.max(best[D]||0,d.c/d.n);
+        try{localStorage.setItem(KEY,JSON.stringify(best))}catch(x){}
+        paintS();
+        if(best[D]>=P)e.innerHTML='🏆 Dinamika yakunlandi, Statika ochildi! <a href="#statika">Statikaga o‘tish →</a>'}
+      return}
     var m=/^v-kin-test-(\d+)$/.exec(id);if(!m)return;var n=+m[1];
     best[n]=Math.max(best[n]||0,d.c/d.n);
     try{localStorage.setItem(KEY,JSON.stringify(best))}catch(e){}
     paint();paintD();msg(n,d.c,d.n)};
   initQuiz.onReset=function(id){if(reset)reset(id);var m=document.querySelector('#'+id+' .kl-msg');if(m)m.hidden=true};
   function guard(){if(/^#din-test-/.test(location.hash)&&!((best[N]||0)>=P)){history.replaceState(null,'','#dinamika');toast('🔒 Avval Kinematikaning 13-testidan kamida 80% to‘plang.');setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0);return}
+    if(/^#stat-test-/.test(location.hash)&&!((best[D]||0)>=P)){history.replaceState(null,'','#statika');toast('🔒 Avval Dinamikaning '+D+'-testidan kamida 80% to‘plang.');setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0);return}
     var m=/^#kin-test-(\d+)$/.exec(location.hash);
     if(m&&!open(+m[1])){history.replaceState(null,'','#kinematika');toast(need(+m[1]));setTimeout(function(){window.dispatchEvent(new HashChangeEvent('hashchange'))},0)}}
   window.addEventListener('hashchange',guard,true);
   paint();
   paintD();
+  paintS();
   guard();
 })();
 </script>
